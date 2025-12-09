@@ -1,24 +1,16 @@
 import os
 from pathlib import Path
-from dotenv import load_dotenv  # type: ignore # Importação nova
+from dotenv import load_dotenv # type: ignore
 
-# Carrega as variáveis do arquivo .env
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# --- INÍCIO DAS ALTERAÇÕES ---
-
-# Pega a chave do .env. Se não achar, usa um valor padrão (segurança contra falhas)
 SECRET_KEY = os.getenv('SECRET_KEY', 'chave-padrao-insegura-apenas-para-dev')
 
-# Converte a string 'True'/'False' do .env para um Booleano real
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-# Pega a string do .env e transforma em lista separando por vírgula
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1').split(',')
-
-# --- FIM DAS ALTERAÇÕES ---
 
 INSTALLED_APPS = [
     'django.contrib.admin',
