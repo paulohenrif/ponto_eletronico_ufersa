@@ -5,7 +5,6 @@ from .models import RegistroPonto
 from colaboradores.models import Colaborador
 
 def controle_ponto(request):
-    # (Mantenha a parte de pegar o colaborador igual ao que já estava)
     try:
         colaborador = Colaborador.objects.get(usuario=request.user) 
     except:
@@ -43,21 +42,18 @@ def controle_ponto(request):
         
         return redirect('controle_ponto')
 
-    # --- DEFINIÇÃO DOS ESTADOS (A Lógica da "Ligação") ---
     status = 'LIVRE'
     
     if ponto_hoje:
-        # REGRA 1: Se já tem hora de saída, o dia acabou. Ponto.
         if ponto_hoje.HORA_SAIDA:
             status = 'FECHADO'
             
-        # REGRA 2: Se não saiu, verifica em qual etapa está
         elif not ponto_hoje.HORA_INICIO_INTERVALO:
-            status = 'TRABALHANDO'    # Está no primeiro turno
+            status = 'TRABALHANDO'
         elif not ponto_hoje.HORA_FIM_INTERVALO:
-            status = 'EM_PAUSA'       # Está almoçando
+            status = 'EM_PAUSA'
         else:
-            status = 'TRABALHANDO'    # Voltou do almoço (segundo turno)
+            status = 'TRABALHANDO'
 
     return render(request, 'ponto/painel.html', {
         'status': status,
